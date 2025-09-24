@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kidney & Liver Donor / Acceptor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f7fa;
+        }
+        
+        header {
+            background: #0066cc;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: auto;
+            padding: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #0066cc;
+            text-align: center;
+        }
+        
+        .info {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+            color: #333;
+        }
+        
+        .btn {
+            display: inline-block;
+            margin: 0.3rem;
+            padding: 0.5rem 1rem;
+            background: #0066cc;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #fff;
+            color: #003366;
+            border: 1px solid #003366;
+        }
+        
+        #addBtn {
+            margin: 20px;
+            background: #28a745;
+        }
+        /* Modal */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+        }
+        
+        .modal-content h2 {
+            margin-bottom: 15px;
+        }
+        
+        .modal-content input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Kidney & Liver Donor / Acceptor</h1>
+        <p>Find donors and acceptors for Kidney (Left/Right) & Liver</p>
+    </header>
+
+    <button id="addBtn" class="btn">+ Add Donor/Acceptor</button>
+    <div class="container" id="list"></div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Add Donor/Acceptor</h2>
+            <form id="donorForm">
+                <select id="role" required>
+          <option value="">Select Role</option>
+          <option value="Donor">Donor</option>
+          <option value="Acceptor">Acceptor</option>
+        </select>
+                <input type="text" id="name" placeholder="Full Name" required />
+                <input type="text" id="part" placeholder="Organ (Liver / Kidney)" required />
+                <input type="text" id="location" placeholder="Location" required />
+                <input type="text" id="contact" placeholder="Contact Number" required />
+                <button type="submit" class="btn">Save</button>
+                <button type="button" class="btn" id="closeBtn">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:5000/api/donors";
+        const container = document.getElementById("list");
+        const modal = document.getElementById("modal");
+        const addBtn = document.getElementById("addBtn");
+        const closeBtn = document.getElementById("closeBtn");
+        const donorForm = document.getElementById("donorForm");
+        let editId = null;
+
+        // Fetch donors
+        async function fetchDonors() {
+            const res = await fetch(API_URL);
+            const data = await res.json();
+            container.innerHTML = "";
+            data.forEach(person => {
+                container.innerHTML += `
+          <div class="card">
+            <h3 class="title">${person.role}</h3>
+            <p class="info"><strong>Name:</strong> ${person.name}</p>
+            <p class="info"><strong>Part:</strong> ${person.part}</p>
+            <p class="info"><strong>Location:</strong> ${person.location}</p>
+            <p class="info"><strong>Contact:</strong> ${person.contact}</p>
+            <button class="btn" onclick="editDonor('${person._id}')">Edit</button>
+            <button class="btn" onclick="deleteDonor('${person._id}')">Delete</button>
+          </div>
+        `;
+            });
+        }
+
+        // Open modal
+        addBtn.onclick = () => {
+            editId = null;
+            donorForm.reset();
+            modal.style.display = "flex";
+        };
+        closeBtn.onclick = () => {
+            modal.style.display = "none";
+        };
+
+        // Add/Edit donor
+        donorForm.onsubmit = async(e) => {
+            e.preventDefault();
+            const newDonor = {
+                role: document.getElementById("role").value,
+                name: document.getElementById("name").value,
+                part: document.getElementById("part").value,
+                location: document.getElementById("location").value,
+                contact: document.getElementById("contact").value,
+            };
+            if (editId) {
+                await fetch(`${API_URL}/${editId}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(newDonor)
+                });
+            } else {
+                await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(newDonor)
+                });
+            }
+            modal.style.display = "none";
+            fetchDonors();
+        };
+
+        // Edit donor
+        async function editDonor(id) {
+            const res = await fetch(`${API_URL}/${id}`);
+            const donor = await res.json();
+            document.getElementById("role").value = donor.role;
+            document.getElementById("name").value = donor.name;
+            document.getElementById("part").value = donor.part;
+            document.getElementById("location").value = donor.location;
+            document.getElementById("contact").value = donor.contact;
+            editId = donor._id;
+            modal.style.display = "flex";
+        }
+
+        // Delete donor
+        async function deleteDonor(id) {
+            await fetch(`${API_URL}/${id}`, {
+                method: "DELETE"
+            });
+            fetchDonors();
+        }
+
+        fetchDonors();
+    </script>
+</body>
+
+</html>

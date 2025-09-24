@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kidney Diagnosis System</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #2b5876, #4e4376);
+      color: #333;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: white;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: 600;
+    }
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+    }
+    .container {
+      max-width: 830px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: slideUp 1.2s ease;
+    }
+    #gender{
+      max-width: 850px;
+    }
+
+    h2 {
+      color: #2b5876;
+      margin-bottom: 1rem;
+      border-left: 5px solid #4e4376;
+      padding-left: 10px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.7rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: #4e4376;
+      box-shadow: 0 0 8px rgba(78,67,118,0.5);
+    }
+    label {
+      display: block;
+      margin: 0.5rem 0;
+      cursor: pointer;
+    }
+    .btn {
+      background: linear-gradient(135deg, #2b5876, #4e4376);
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(78,67,118,0.5);
+    }
+    .result {
+      margin-top: 2rem;
+      padding: 1.2rem;
+      border-radius: 10px;
+      display: none;
+      font-weight: bold;
+      animation: fadeIn 1s ease-in-out;
+    }
+    .positive {
+      background: #ffe6e6;
+      color: #cc0000;
+      border: 1px solid #cc0000;
+    }
+    .negative {
+      background: #e6ffe6;
+      color: #006600;
+      border: 1px solid #009900;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    @keyframes slideUp {
+      from {transform: translateY(50px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Kidney Diagnosis System</h1>
+    <p>Smart tool for checking kidney health with AI symptoms analysis</p>
+  </header>
+
+  <div class="container">
+    <h2>Patient Information</h2>
+    <input type="text" id="name" placeholder="Enter your name" required>
+    <input type="number" id="age" placeholder="Enter your age" required>
+    <select id="gender">
+      <option value="">Select Gender</option>
+      <option>Male</option>
+      <option>Female</option>
+    </select>
+
+    <h2>Kidney Symptoms</h2>
+    <label><input type="checkbox" value="urination"> Frequent urination (especially at night)</label>
+    <label><input type="checkbox" value="swelling"> Swelling in ankles/feet/eyes</label>
+    <label><input type="checkbox" value="backpain"> Lower back pain (near kidneys)</label>
+    <label><input type="checkbox" value="bp"> High blood pressure</label>
+    <label><input type="checkbox" value="tired"> Fatigue / Weakness</label>
+    <label><input type="checkbox" value="foamy"> Foamy or bloody urine</label>
+
+    <button class="btn" onclick="diagnose()">Run Diagnosis</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function diagnose() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+      const resultBox = document.getElementById("result");
+
+      let symptoms = [];
+      checkboxes.forEach(cb => symptoms.push(cb.value));
+
+      if (symptoms.length === 0) {
+        resultBox.style.display = "block";
+        resultBox.className = "result negative";
+        resultBox.innerText = "✅ No major kidney issues detected. You seem healthy!";
+      } else if (symptoms.length <= 2) {
+        resultBox.style.display = "block";
+        resultBox.className = "result negative";
+        resultBox.innerText = "⚠️ Mild kidney-related symptoms detected. Keep monitoring!";
+      } else {
+        resultBox.style.display = "block";
+        resultBox.className = "result positive";
+        resultBox.innerText = "❌ Serious kidney symptoms detected! Please consult a doctor.";
+      }
+    }
+  </script>
+</body>
+</html>

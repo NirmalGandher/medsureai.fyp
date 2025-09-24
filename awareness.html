@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedsureAI - Awareness</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="icon" href="./images/plus logo.png" type="image/svg+xml">
+  <!-- added awesome icons-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Navbar (Same as Home Page) -->
+  <nav class="navbar">
+    <div class="logo"> 
+     <a href="index.html"><img src="images/unnamed.png" alt="MedsureAI Logo"><span style=" color: rgb(255, 255, 255); font-weight: bold; font-size: 25px; text-decoration: red">MEDSURE  <span style="color: rgb(250, 8, 8); font-weight: bold; font-size: 25px;">AI</span></a>
+    </div>
+    <ul class="menu">
+      <li><a href="dashboard.html">| Dashboard |</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="awareness.html">Awareness</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger">&#9776;</div>
+  </nav>
+    
+  <!-- Awareness Section -->
+  <section id="awareness" style="margin-top: 150px;">
+    <h2 style="text-align: center; font-weight:bold; color:rgb(53, 103, 167)">Liver and Kidney Health Awareness</h2>
+    <div class="awareness-container" style="margin-top: 100px;">
+
+      <!-- Article 1 -->
+      <div class="awareness-card">
+        <img src="images/kidney-health.png" alt="Kidney Health" height="250px">
+        <h3>Understanding Kidney Health</h3>
+        <p>"Your liver and kidneys work quietly don’t take them for granted about health."</p>
+        <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kidneyModal">Read More</a>
+      </div>
+
+      <!-- Article 2 -->
+      <div class="awareness-card">
+        <img src="images/healthy-liver.jpeg" alt="Liver Health" height="250px" >
+        <h3>Maintaining a Healthy Liver</h3>
+        <p>"Early detection saves lives. Get your liver and kidney checked today!".</p>
+        <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#liverModal">Read More</a>
+      </div>
+
+      <!-- Article 3 -->
+      <div class="awareness-card">
+        <img src="images/diet.jpg" alt="Healthy Diet"  height="250px">
+        <h3>Diet for Liver and Kidney Health</h3>
+        <p>"Hidden but essential — your liver and kidneys deserve the health spotlight."</p>
+        <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dietModal">Read More</a>
+      </div>
+
+      <!-- Article 4 -->
+      <div class="awareness-card">
+        <img src="images/awarness.png" alt="Kidney Health" height="250px">
+        <h3>Check up from doctor.</h3>
+        <p>Learn about the importance of kidney health, common diseases, and prevention tips.</p>
+        <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#doctorModal">Read More</a>
+      </div>
+
+      <!-- Article 5 -->
+      <div class="awareness-card">
+        <img src="images/instruct.jpg" alt="Liver Health" height="250px">
+        <h3>Follow the doctor instructions</h3>
+        <p>Discover how to keep your liver healthy and recognize early signs of liver disease.</p>
+        <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#instructionModal">Read More</a>
+      </div>
+
+      <!-- Article 6 -->
+      <div class="awareness-card">
+        <img src="images/yoga.jpg" alt="Healthy Diet"  height="250px">
+        <h3>Daily Yoga and Exercise Task</h3>
+        <p>Find out which foods are beneficial for your liver and kidneys and which to avoid.</p>
+        <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#yogaModal">Read More</a>
+      </div>
+
+    </div>
+  </section>
+  <!-- Modals -->
+  <!-- Kidney Modal -->
+  <div class="modal fade" id="kidneyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Understanding Kidney Health</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>The kidneys filter waste from the blood, regulate blood pressure, and maintain fluid balance. Protect them by drinking enough water, reducing salt, and avoiding unnecessary medications.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liver Modal -->
+  <div class="modal fade" id="liverModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Maintaining a Healthy Liver</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>The liver processes nutrients, removes toxins, and supports metabolism. Limit alcohol, eat healthy, and get regular checkups to prevent liver diseases.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diet Modal -->
+  <div class="modal fade" id="dietModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Diet for Liver and Kidney Health</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>A balanced diet with fresh fruits, vegetables, whole grains, and limited processed food is essential for liver and kidney health.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Doctor Modal -->
+  <div class="modal fade" id="doctorModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Check up from Doctor</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Regular checkups help detect problems early and prevent complications. Doctors may recommend blood tests, imaging, and lifestyle advice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instruction Modal -->
+  <div class="modal fade" id="instructionModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Follow the Doctor Instructions</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Following medical instructions such as prescribed medicines, lifestyle changes, and tests is vital for recovery and prevention of serious conditions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yoga Modal -->
+  <div class="modal fade" id="yogaModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Daily Yoga and Exercise Task</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Daily yoga and exercise improve blood circulation, reduce stress, and keep your liver and kidneys functioning properly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" style="margin-top: 80px;">
+      <div class="container">
+        <div class="row">
+          <div class="col-sm-12 col-md-6">
+            <h6>About</h6>
+            <p class="text-justify">MedsureAI provides awareness and health-related information to promote early detection and prevention of liver and kidney diseases.</p>
+          </div>
+          <div class="col-xs-6 col-md-3">
+            <h6>Categories</h6>
+            <ul class="footer-links">
+              <li><a href="#">Health Tips</a></li>
+              <li><a href="#">Awareness</a></li>
+              <li><a href="#">Prevention</a></li>
+              <li><a href="#">Diet Plans</a></li>
+            </ul>
+          </div>
+          <div class="col-xs-6 col-md-3">
+            <h6>Quick Links</h6>
+            <ul class="footer-links">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <hr>
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-8 col-sm-6 col-xs-12">
+            <p class="copyright-text">Copyright &copy; 2025 All Rights Reserved by
+              <a href="#">Medsure</a>
+            </p>
+          </div>
+          <div class="col-md-4 col-sm-6 col-xs-12">
+            <ul class="social-icons">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+            </ul>
+          </div>
+        </div>
+      </div>
+  </footer> 
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
